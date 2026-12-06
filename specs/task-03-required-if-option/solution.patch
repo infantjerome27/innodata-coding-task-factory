@@ -33,27 +33,24 @@ diff --git a/src/click/core.py b/src/click/core.py
          if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
              ctx.fail(
                  ngettext(
-@@ -2986,12 +3051,15 @@ class Option(Parameter):
+@@ -2986,12 +3051,13 @@ class Option(Parameter):
          show_default: bool | str | None = None,
          prompt: bool | str = False,
          confirmation_prompt: bool | str = False,
-+        confirmation_attempts: int = 0,
          prompt_required: bool = True,
          hide_input: bool = False,
          is_flag: bool | None = None,
          flag_value: t.Any = UNSET,
          multiple: bool = False,
          count: bool = False,
-+        max_count: int | None = None,
 +        required_if: str | cabc.Sequence[str] | None = None,
          allow_from_autoenv: bool = True,
          type: types.ParamType[t.Any] | t.Any | None = None,
          help: str | None = None,
-@@ -3046,6 +3117,15 @@ class Option(Parameter):
+@@ -3046,6 +3117,14 @@ class Option(Parameter):
          # without reintroducing parallel "was it explicit?" tracking.
          self.flag_value = flag_value
          self.count = count
-+        self.max_count = max_count
 +
 +        #: Name(s) of other options that make this option required when
 +        #: any of them was given a truthy value. Checked after parsing,

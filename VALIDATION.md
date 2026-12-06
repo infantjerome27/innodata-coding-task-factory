@@ -2,7 +2,7 @@
 
 Base repository: **pallets/click @ `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (tag 8.5.1)**.
 Base suite at that commit (full run, before any change): **2,434 passed, 24 skipped, 1 xfailed**.
-Full suite with all 5 patches applied: **2,461 passed, 24 skipped, 1 xfailed, 0 failed** (2,434 + 27 new tests).
+Full suite in the cumulative tree (all 5 features implemented together, plus all 27 new tests): **2,461 passed, 24 skipped, 1 xfailed, 0 failed** (2,434 + 27 new tests). Each task package is graded independently from the base commit, exactly as Harbor does — see Method.
 
 ## Method (Harbor-equivalent, run with pytest — no Docker on the build machine)
 
@@ -10,7 +10,7 @@ For each task, in a **fresh copy** of pristine click 8.5.1:
 - **Baseline (`nop` equivalent):** copy the task's new tests in, run `pytest`. Feature tests must FAIL; regression tests must PASS. (Harbor reward 0.0.)
 - **Oracle:** apply the task's `solution.patch`, run the same tests. **All must PASS.** (Harbor reward 1.0.)
 - **Mutation:** deliberately break one line of the solution, re-run. Feature tests must FAIL again — proving the tests detect a broken implementation.
-- **Regression:** the full click suite with all 5 patches applied must pass (see above).
+- **Regression:** the full click suite in the cumulative tree (all 5 features + all 27 new tests) must pass (see above). Each task's `solution.patch` is minimal — it contains only that task's own changes — and is verified to apply cleanly to the pristine base commit on its own.
 
 Harbor itself was **not** run here: the build machine has no Docker (`docker: command not found`).
 Packages are Harbor 0.25.x conformant. Judges should run:

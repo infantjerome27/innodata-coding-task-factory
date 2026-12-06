@@ -89,4 +89,4 @@ DEMO.md                end-to-end walkthrough script (no video was recorded)
 
 ## Team
 
-Solo entry. Team leader: **Infant Jerome S** — infantjerome11@gmail.com.
+Team **BIT2BRAIN** (4 members): **Infant Jerome S** (team leader, infantjerome11@gmail.com), Sam Linus, Revati Gangadhar Chavadal, Vishal Vishwakarma.
