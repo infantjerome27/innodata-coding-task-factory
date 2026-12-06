@@ -1,0 +1,5 @@
+[
+  "tests/test_basic.py::test_basic_functionality",
+  "tests/test_commands.py::test_other_command_invoke",
+  "tests/test_task05_confirm_attempts.py::test_unlimited_by_default"
+]

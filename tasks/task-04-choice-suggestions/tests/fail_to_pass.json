@@ -1,0 +1,7 @@
+[
+  "tests/test_task04_choice_suggest.py::test_no_close_match_no_suggestion",
+  "tests/test_task04_choice_suggest.py::test_suggest_off_keeps_old_message",
+  "tests/test_task04_choice_suggest.py::test_typo_suggests_closest_choice",
+  "tests/test_task04_choice_suggest.py::test_typo_suggests_green",
+  "tests/test_task04_choice_suggest.py::test_valid_choice_unaffected"
+]

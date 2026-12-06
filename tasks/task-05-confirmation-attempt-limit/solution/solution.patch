@@ -1,0 +1,85 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2986,12 +3051,15 @@ class Option(Parameter):
+         show_default: bool | str | None = None,
+         prompt: bool | str = False,
+         confirmation_prompt: bool | str = False,
++        confirmation_attempts: int = 0,
+         prompt_required: bool = True,
+         hide_input: bool = False,
+         is_flag: bool | None = None,
+         flag_value: t.Any = UNSET,
+         multiple: bool = False,
+         count: bool = False,
++        max_count: int | None = None,
++        required_if: str | cabc.Sequence[str] | None = None,
+         allow_from_autoenv: bool = True,
+         type: types.ParamType[t.Any] | t.Any | None = None,
+         help: str | None = None,
+@@ -3024,6 +3092,9 @@ class Option(Parameter):
+ 
+         self.prompt = prompt_text
+         self.confirmation_prompt = confirmation_prompt
++        #: Max mismatched confirmations before ``prompt()`` aborts.
++        #: 0 means unlimited (the historical behaviour).
++        self.confirmation_attempts = confirmation_attempts
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
+@@ -3548,6 +3633,7 @@ class Option(Parameter):
+             hide_input=self.hide_input,
+             show_choices=self.show_choices,
+             confirmation_prompt=self.confirmation_prompt,
++            confirmation_attempts=self.confirmation_attempts,
+             value_proc=lambda x: self.process_value(ctx, x),
+             **prompt_kwargs,
+         )
+diff --git a/src/click/termui.py b/src/click/termui.py
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -141,6 +141,7 @@ def prompt(
+     default: str | None = None,
+     hide_input: bool = False,
+     confirmation_prompt: bool | str = False,
++    confirmation_attempts: int = 0,
+     type: None = None,
+     value_proc: None = None,
+     prompt_suffix: str = ": ",
+@@ -156,6 +157,7 @@ def prompt(
+     default: V | str | None = None,
+     hide_input: bool = False,
+     confirmation_prompt: bool | str = False,
++    confirmation_attempts: int = 0,
+     type: ParamType[V, str] | type[V] | None = None,
+     value_proc: t.Callable[[str], V] | None = None,
+     prompt_suffix: str = ": ",
+@@ -170,6 +172,7 @@ def prompt(
+     default: V | str | None = None,
+     hide_input: bool = False,
+     confirmation_prompt: bool | str = False,
++    confirmation_attempts: int = 0,
+     type: ParamType[V, str] | type[V] | None = None,
+     value_proc: t.Callable[[str], V] | None = None,
+     prompt_suffix: str = ": ",
+@@ -257,6 +260,8 @@ def prompt(
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
++    confirmation_failures = 0
++
+     while True:
+         while True:
+             value = prompt_func(prompt)
+@@ -284,6 +289,11 @@ def prompt(
+         if value == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
++        confirmation_failures += 1
++
++        if confirmation_attempts and confirmation_failures >= confirmation_attempts:
++            echo(_("Error: Too many mismatched confirmations."), err=err)
++            raise Abort()
+ 
+ 
+ def confirm(

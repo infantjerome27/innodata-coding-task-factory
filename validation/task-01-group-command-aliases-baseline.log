@@ -1,0 +1,239 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+__________________________ test_alias_invokes_command __________________________
+
+    def test_alias_invokes_command():
+>       cli = _make_cli()
+              ^^^^^^^^^^^
+
+tests/test_task01_aliases.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task01_aliases.py:13: in _make_cli
+    @click.group(aliases={"ls": "list", "rm": "remove"})
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7271e5685d00>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _make_cli.<locals>.cli at 0x7271e566b4c0>, 'params': [], 'aliases': {'ls': 'list', 'rm': 'remove'}, 'help': 'Demo group.'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/core.py:1743: TypeError
+__________________________ test_alias_second_command ___________________________
+
+    def test_alias_second_command():
+>       cli = _make_cli()
+              ^^^^^^^^^^^
+
+tests/test_task01_aliases.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task01_aliases.py:13: in _make_cli
+    @click.group(aliases={"ls": "list", "rm": "remove"})
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7271e56874d0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _make_cli.<locals>.cli at 0x7271e566ad40>, 'params': [], 'aliases': {'ls': 'list', 'rm': 'remove'}, 'help': 'Demo group.'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/core.py:1743: TypeError
+_______________________ test_canonical_name_still_works ________________________
+
+    def test_canonical_name_still_works():
+>       cli = _make_cli()
+              ^^^^^^^^^^^
+
+tests/test_task01_aliases.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task01_aliases.py:13: in _make_cli
+    @click.group(aliases={"ls": "list", "rm": "remove"})
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7271e58d6cc0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _make_cli.<locals>.cli at 0x7271e566afc0>, 'params': [], 'aliases': {'ls': 'list', 'rm': 'remove'}, 'help': 'Demo group.'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/core.py:1743: TypeError
+___________________________ test_alias_shown_in_help ___________________________
+
+    def test_alias_shown_in_help():
+>       cli = _make_cli()
+              ^^^^^^^^^^^
+
+tests/test_task01_aliases.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task01_aliases.py:13: in _make_cli
+    @click.group(aliases={"ls": "list", "rm": "remove"})
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7271e5687920>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _make_cli.<locals>.cli at 0x7271e566b2e0>, 'params': [], 'aliases': {'ls': 'list', 'rm': 'remove'}, 'help': 'Demo group.'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/core.py:1743: TypeError
+___________________________ test_add_command_aliases ___________________________
+
+    def test_add_command_aliases():
+        @click.group()
+        def cli():
+            pass
+    
+        @click.command()
+        def status():
+            click.echo("ok")
+    
+>       cli.add_command(status, aliases=["st", "stat"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_task01_aliases.py:68: TypeError
+________________________ test_alias_collision_rejected _________________________
+
+    def test_alias_collision_rejected():
+        @click.group()
+        def cli():
+            pass
+    
+        @click.command()
+        def status():
+            click.echo("ok")
+    
+        cli.add_command(status)
+        try:
+>           cli.add_command(status, name="other", aliases=["status"])
+E           TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_task01_aliases.py:85: TypeError
+______________________ test_unknown_command_still_errors _______________________
+
+    def test_unknown_command_still_errors():
+>       cli = _make_cli()
+              ^^^^^^^^^^^
+
+tests/test_task01_aliases.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_task01_aliases.py:13: in _make_cli
+    @click.group(aliases={"ls": "list", "rm": "remove"})
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7271e54a6630>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _make_cli.<locals>.cli at 0x7271e566bce0>, 'params': [], 'aliases': {'ls': 'list', 'rm': 'remove'}, 'help': 'Demo group.'}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/core.py:1743: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_task01_aliases.py::test_alias_invokes_command - TypeError: ...
+FAILED tests/test_task01_aliases.py::test_alias_second_command - TypeError: C...
+FAILED tests/test_task01_aliases.py::test_canonical_name_still_works - TypeEr...
+FAILED tests/test_task01_aliases.py::test_alias_shown_in_help - TypeError: Co...
+FAILED tests/test_task01_aliases.py::test_add_command_aliases - TypeError: Gr...
+FAILED tests/test_task01_aliases.py::test_alias_collision_rejected - TypeErro...
+FAILED tests/test_task01_aliases.py::test_unknown_command_still_errors - Type...
+7 failed in 0.33s
+

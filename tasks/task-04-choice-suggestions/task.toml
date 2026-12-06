@@ -1,0 +1,8 @@
+[task]
+name = "task-04-choice-suggestions"
+repo = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+
+[harbor]
+version = "0.25.x"

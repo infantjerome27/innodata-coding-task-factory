@@ -1,0 +1,41 @@
+..FFF.                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________ test_count_above_max_is_usage_error ______________________
+
+    def test_count_above_max_is_usage_error():
+        result = CliRunner().invoke(_make_cli(), ["-vvvv"])
+>       assert result.exit_code == 2, result.output
+E       AssertionError: verbosity=4
+E         
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task02_max_count.py:33: AssertionError
+________________________ test_count_above_max_long_form ________________________
+
+    def test_count_above_max_long_form():
+        result = CliRunner().invoke(_make_cli(), ["--verbose", "--verbose", "--verbose", "--verbose"])
+>       assert result.exit_code == 2, result.output
+E       AssertionError: verbosity=4
+E         
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task02_max_count.py:39: AssertionError
+________________________ test_max_zero_rejects_any_use _________________________
+
+    def test_max_zero_rejects_any_use():
+        result = CliRunner().invoke(_make_cli(max_count=0), ["-v"])
+>       assert result.exit_code == 2, result.output
+E       AssertionError: verbosity=1
+E         
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task02_max_count.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_task02_max_count.py::test_count_above_max_is_usage_error - ...
+FAILED tests/test_task02_max_count.py::test_count_above_max_long_form - Asser...
+FAILED tests/test_task02_max_count.py::test_max_zero_rejects_any_use - Assert...
+3 failed, 3 passed in 0.04s
+

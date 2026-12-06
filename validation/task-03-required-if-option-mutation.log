@@ -1,0 +1,36 @@
+.F..F                                                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_missing_when_trigger_present_errors ___________________
+
+    def test_missing_when_trigger_present_errors():
+        result = CliRunner().invoke(_make_cli(), ["--auth"])
+>       assert result.exit_code == 2, result.output
+E       AssertionError: auth=True token=None mode=basic
+E         
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task03_required_if.py:30: AssertionError
+_____________________ test_required_if_with_value_trigger ______________________
+
+    def test_required_if_with_value_trigger():
+        @click.command()
+        @click.option("--mode", default="basic")
+        @click.option("--api-key", required_if="mode")
+        def cli(mode, api_key):
+            click.echo(f"mode={mode} key={api_key}")
+    
+        # --mode has a truthy default, so --api-key is required.
+        result = CliRunner().invoke(cli, [])
+>       assert result.exit_code == 2, result.output
+E       AssertionError: mode=basic key=None
+E         
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_task03_required_if.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_task03_required_if.py::test_missing_when_trigger_present_errors
+FAILED tests/test_task03_required_if.py::test_required_if_with_value_trigger
+2 failed, 3 passed in 0.05s
+

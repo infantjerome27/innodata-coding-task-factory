@@ -1,0 +1,7 @@
+[
+  "tests/test_task02_max_count.py::test_count_above_max_is_usage_error",
+  "tests/test_task02_max_count.py::test_count_above_max_long_form",
+  "tests/test_task02_max_count.py::test_count_below_max_ok",
+  "tests/test_task02_max_count.py::test_count_within_max_ok",
+  "tests/test_task02_max_count.py::test_max_zero_rejects_any_use"
+]

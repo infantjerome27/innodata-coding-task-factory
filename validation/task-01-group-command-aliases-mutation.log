@@ -1,0 +1,61 @@
+FF..F..                                                                  [100%]
+=================================== FAILURES ===================================
+__________________________ test_alias_invokes_command __________________________
+
+    def test_alias_invokes_command():
+        cli = _make_cli()
+        result = CliRunner().invoke(cli, ["ls"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'ls'. Did you mean 'list'?
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_task01_aliases.py:33: AssertionError
+__________________________ test_alias_second_command ___________________________
+
+    def test_alias_second_command():
+        cli = _make_cli()
+        result = CliRunner().invoke(cli, ["rm"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'rm'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_task01_aliases.py:40: AssertionError
+___________________________ test_add_command_aliases ___________________________
+
+    def test_add_command_aliases():
+        @click.group()
+        def cli():
+            pass
+    
+        @click.command()
+        def status():
+            click.echo("ok")
+    
+        cli.add_command(status, aliases=["st", "stat"])
+        result = CliRunner().invoke(cli, ["st"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'st'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_task01_aliases.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_task01_aliases.py::test_alias_invokes_command - AssertionEr...
+FAILED tests/test_task01_aliases.py::test_alias_second_command - AssertionErr...
+FAILED tests/test_task01_aliases.py::test_add_command_aliases - AssertionErro...
+3 failed, 4 passed in 0.04s
+

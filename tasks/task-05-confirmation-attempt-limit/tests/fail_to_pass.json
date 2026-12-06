@@ -1,0 +1,5 @@
+[
+  "tests/test_task05_confirm_attempts.py::test_aborts_after_max_mismatches",
+  "tests/test_task05_confirm_attempts.py::test_mismatch_then_match_succeeds",
+  "tests/test_task05_confirm_attempts.py::test_option_confirmation_attempts_wired_through"
+]

@@ -1,0 +1,9 @@
+[
+  "tests/test_task01_aliases.py::test_add_command_aliases",
+  "tests/test_task01_aliases.py::test_alias_collision_rejected",
+  "tests/test_task01_aliases.py::test_alias_invokes_command",
+  "tests/test_task01_aliases.py::test_alias_second_command",
+  "tests/test_task01_aliases.py::test_alias_shown_in_help",
+  "tests/test_task01_aliases.py::test_canonical_name_still_works",
+  "tests/test_task01_aliases.py::test_unknown_command_still_errors"
+]

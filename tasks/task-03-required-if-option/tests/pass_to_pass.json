@@ -1,0 +1,4 @@
+[
+  "tests/test_basic.py::test_basic_functionality",
+  "tests/test_commands.py::test_other_command_invoke"
+]

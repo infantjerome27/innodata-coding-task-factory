@@ -1,0 +1,101 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1738,6 +1763,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        aliases: cabc.Mapping[str, str] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1750,6 +1776,10 @@ class Group(Command):
+         #: The registered subcommands by their exported names.
+         self.commands = commands
+ 
++        #: Short names that resolve to a registered subcommand, e.g.
++        #: ``{"ls": "list"}``. Aliases are not listed as commands.
++        self.aliases: dict[str, str] = dict(aliases) if aliases else {}
++
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+ 
+@@ -1800,9 +1830,17 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(
++        self,
++        cmd: Command,
++        name: str | None = None,
++        aliases: cabc.Sequence[str] | None = None,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
++
++        ``aliases`` registers short names that invoke this command.
++        An alias may not collide with an existing command or alias.
+         """
+         name = name or cmd.name
+         if name is None:
+@@ -1810,6 +1848,14 @@ class Group(Command):
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
+ 
++        for alias in aliases or ():
++            if alias in self.commands or alias in self.aliases:
++                raise ValueError(
++                    f"Alias {alias!r} collides with an existing command or alias."
++                )
++
++            self.aliases[alias] = name
++
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+ 
+@@ -1959,8 +2005,18 @@ class Group(Command):
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
++
++        A registered alias resolves to its canonical command.
+         """
+-        return self.commands.get(cmd_name)
++        cmd = self.commands.get(cmd_name)
++
++        if cmd is None:
++            canonical = self.aliases.get(cmd_name)
++
++            if canonical is not None:
++                cmd = self.commands.get(canonical)
++
++        return cmd
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -1997,6 +2053,13 @@ class Group(Command):
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
++                aliases = sorted(
++                    a for a, target in self.aliases.items() if target == subcommand
++                )
++
++                if aliases:
++                    help = f"{help} (alias: {', '.join(aliases)})"
++
+                 rows.append((subcommand, help))
+ 
+             if rows:
+@@ -2109,7 +2172,9 @@ class Group(Command):
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+             raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
+-        return cmd_name if cmd else None, cmd, args[1:]
++        # Report the canonical name so the invoked subcommand is stable
++        # no matter which alias was typed.
++        return self.aliases.get(cmd_name, cmd_name) if cmd else None, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks

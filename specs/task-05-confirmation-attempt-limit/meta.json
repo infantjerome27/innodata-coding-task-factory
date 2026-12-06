@@ -1,0 +1,40 @@
+{
+  "slug": "task-05-confirmation-attempt-limit",
+  "title": "Confirmation-attempt limit for prompt()",
+  "summary": "Abort after N mismatched confirmations instead of asking forever.",
+  "repo": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "test_file": "tests/test_task05_confirm_attempts.py",
+  "fail_to_pass": [
+    "tests/test_task05_confirm_attempts.py::test_aborts_after_max_mismatches",
+    "tests/test_task05_confirm_attempts.py::test_mismatch_then_match_succeeds",
+    "tests/test_task05_confirm_attempts.py::test_option_confirmation_attempts_wired_through"
+  ],
+  "pass_to_pass": [
+    "tests/test_basic.py::test_basic_functionality",
+    "tests/test_commands.py::test_other_command_invoke",
+    "tests/test_task05_confirm_attempts.py::test_unlimited_by_default"
+  ],
+  "baseline": {
+    "passed": 1,
+    "skipped": 0,
+    "failed": [
+      "tests/test_task05_confirm_attempts.py::test_mismatch_then_match_succeeds",
+      "tests/test_task05_confirm_attempts.py::test_aborts_after_max_mismatches",
+      "tests/test_task05_confirm_attempts.py::test_option_confirmation_attempts_wired_through"
+    ]
+  },
+  "oracle": {
+    "passed": 4,
+    "skipped": 0,
+    "failed": []
+  },
+  "mutation": {
+    "passed": 2,
+    "skipped": 0,
+    "failed": [
+      "tests/test_task05_confirm_attempts.py::test_aborts_after_max_mismatches",
+      "tests/test_task05_confirm_attempts.py::test_option_confirmation_attempts_wired_through"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "task-02-count-option-max",
+  "title": "Capped count options (max_count)",
+  "summary": "A maximum repetition count for count=True options.",
+  "repo": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "test_file": "tests/test_task02_max_count.py",
+  "fail_to_pass": [
+    "tests/test_task02_max_count.py::test_count_above_max_is_usage_error",
+    "tests/test_task02_max_count.py::test_count_above_max_long_form",
+    "tests/test_task02_max_count.py::test_count_below_max_ok",
+    "tests/test_task02_max_count.py::test_count_within_max_ok",
+    "tests/test_task02_max_count.py::test_max_zero_rejects_any_use"
+  ],
+  "pass_to_pass": [
+    "tests/test_basic.py::test_basic_functionality",
+    "tests/test_commands.py::test_other_command_invoke",
+    "tests/test_task02_max_count.py::test_max_count_without_count_rejected"
+  ],
+  "baseline": {
+    "passed": 1,
+    "skipped": 0,
+    "failed": [
+      "tests/test_task02_max_count.py::test_count_within_max_ok",
+      "tests/test_task02_max_count.py::test_count_below_max_ok",
+      "tests/test_task02_max_count.py::test_count_above_max_is_usage_error",
+      "tests/test_task02_max_count.py::test_count_above_max_long_form",
+      "tests/test_task02_max_count.py::test_max_zero_rejects_any_use"
+    ]
+  },
+  "oracle": {
+    "passed": 6,
+    "skipped": 0,
+    "failed": []
+  },
+  "mutation": {
+    "passed": 3,
+    "skipped": 0,
+    "failed": [
+      "tests/test_task02_max_count.py::test_count_above_max_is_usage_error",
+      "tests/test_task02_max_count.py::test_count_above_max_long_form",
+      "tests/test_task02_max_count.py::test_max_zero_rejects_any_use"
+    ]
+  }
+}

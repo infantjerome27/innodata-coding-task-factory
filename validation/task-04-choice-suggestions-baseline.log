@@ -1,0 +1,100 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_typo_suggests_closest_choice _______________________
+
+    def test_typo_suggests_closest_choice():
+>       result = CliRunner().invoke(_make_cli(), ["--color", "reed"])
+                                    ^^^^^^^^^^^
+
+tests/test_task04_choice_suggest.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suggest = True
+
+    def _make_cli(suggest=True):
+        @click.command()
+>       @click.option("--color", type=click.Choice(["red", "green", "blue"], suggest=suggest))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_task04_choice_suggest.py:12: TypeError
+___________________________ test_typo_suggests_green ___________________________
+
+    def test_typo_suggests_green():
+>       result = CliRunner().invoke(_make_cli(), ["--color", "gren"])
+                                    ^^^^^^^^^^^
+
+tests/test_task04_choice_suggest.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suggest = True
+
+    def _make_cli(suggest=True):
+        @click.command()
+>       @click.option("--color", type=click.Choice(["red", "green", "blue"], suggest=suggest))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_task04_choice_suggest.py:12: TypeError
+_________________________ test_valid_choice_unaffected _________________________
+
+    def test_valid_choice_unaffected():
+>       result = CliRunner().invoke(_make_cli(), ["--color", "blue"])
+                                    ^^^^^^^^^^^
+
+tests/test_task04_choice_suggest.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suggest = True
+
+    def _make_cli(suggest=True):
+        @click.command()
+>       @click.option("--color", type=click.Choice(["red", "green", "blue"], suggest=suggest))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_task04_choice_suggest.py:12: TypeError
+______________________ test_suggest_off_keeps_old_message ______________________
+
+    def test_suggest_off_keeps_old_message():
+>       result = CliRunner().invoke(_make_cli(suggest=False), ["--color", "reed"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_task04_choice_suggest.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suggest = False
+
+    def _make_cli(suggest=True):
+        @click.command()
+>       @click.option("--color", type=click.Choice(["red", "green", "blue"], suggest=suggest))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_task04_choice_suggest.py:12: TypeError
+______________________ test_no_close_match_no_suggestion _______________________
+
+    def test_no_close_match_no_suggestion():
+>       result = CliRunner().invoke(_make_cli(), ["--color", "zzzz"])
+                                    ^^^^^^^^^^^
+
+tests/test_task04_choice_suggest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suggest = True
+
+    def _make_cli(suggest=True):
+        @click.command()
+>       @click.option("--color", type=click.Choice(["red", "green", "blue"], suggest=suggest))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_task04_choice_suggest.py:12: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_task04_choice_suggest.py::test_typo_suggests_closest_choice
+FAILED tests/test_task04_choice_suggest.py::test_typo_suggests_green - TypeEr...
+FAILED tests/test_task04_choice_suggest.py::test_valid_choice_unaffected - Ty...
+FAILED tests/test_task04_choice_suggest.py::test_suggest_off_keeps_old_message
+FAILED tests/test_task04_choice_suggest.py::test_no_close_match_no_suggestion
+5 failed in 0.05s
+

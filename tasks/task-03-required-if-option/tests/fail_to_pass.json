@@ -1,0 +1,7 @@
+[
+  "tests/test_task03_required_if.py::test_missing_when_trigger_absent_ok",
+  "tests/test_task03_required_if.py::test_missing_when_trigger_present_errors",
+  "tests/test_task03_required_if.py::test_present_when_trigger_present_ok",
+  "tests/test_task03_required_if.py::test_required_if_with_value_trigger",
+  "tests/test_task03_required_if.py::test_trigger_given_as_flag_after_dependent"
+]

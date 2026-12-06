@@ -1,0 +1,27 @@
+FF...                                                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_typo_suggests_closest_choice _______________________
+
+    def test_typo_suggests_closest_choice():
+        result = CliRunner().invoke(_make_cli(), ["--color", "reed"])
+        assert result.exit_code == 2, result.output
+>       assert "Did you mean 'red'?" in result.output
+E       assert "Did you mean 'red'?" in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'reed' is not one of 'red', 'green', 'blue'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'reed' is not one of 'red', 'green', 'blue'.\n" = <Result SystemExit(2)>.output
+
+tests/test_task04_choice_suggest.py:22: AssertionError
+___________________________ test_typo_suggests_green ___________________________
+
+    def test_typo_suggests_green():
+        result = CliRunner().invoke(_make_cli(), ["--color", "gren"])
+        assert result.exit_code == 2, result.output
+>       assert "Did you mean 'green'?" in result.output
+E       assert "Did you mean 'green'?" in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'gren' is not one of 'red', 'green', 'blue'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--color': 'gren' is not one of 'red', 'green', 'blue'.\n" = <Result SystemExit(2)>.output
+
+tests/test_task04_choice_suggest.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_task04_choice_suggest.py::test_typo_suggests_closest_choice
+FAILED tests/test_task04_choice_suggest.py::test_typo_suggests_green - assert...
+2 failed, 3 passed in 0.04s
+

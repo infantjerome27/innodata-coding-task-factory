@@ -1,0 +1,43 @@
+{
+  "slug": "task-03-required-if-option",
+  "title": "Conditionally required options (required_if)",
+  "summary": "An option that becomes required when another option is given.",
+  "repo": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "test_file": "tests/test_task03_required_if.py",
+  "fail_to_pass": [
+    "tests/test_task03_required_if.py::test_missing_when_trigger_absent_ok",
+    "tests/test_task03_required_if.py::test_missing_when_trigger_present_errors",
+    "tests/test_task03_required_if.py::test_present_when_trigger_present_ok",
+    "tests/test_task03_required_if.py::test_required_if_with_value_trigger",
+    "tests/test_task03_required_if.py::test_trigger_given_as_flag_after_dependent"
+  ],
+  "pass_to_pass": [
+    "tests/test_basic.py::test_basic_functionality",
+    "tests/test_commands.py::test_other_command_invoke"
+  ],
+  "baseline": {
+    "passed": 0,
+    "skipped": 0,
+    "failed": [
+      "tests/test_task03_required_if.py::test_missing_when_trigger_absent_ok",
+      "tests/test_task03_required_if.py::test_missing_when_trigger_present_errors",
+      "tests/test_task03_required_if.py::test_present_when_trigger_present_ok",
+      "tests/test_task03_required_if.py::test_trigger_given_as_flag_after_dependent",
+      "tests/test_task03_required_if.py::test_required_if_with_value_trigger"
+    ]
+  },
+  "oracle": {
+    "passed": 5,
+    "skipped": 0,
+    "failed": []
+  },
+  "mutation": {
+    "passed": 3,
+    "skipped": 0,
+    "failed": [
+      "tests/test_task03_required_if.py::test_missing_when_trigger_present_errors",
+      "tests/test_task03_required_if.py::test_required_if_with_value_trigger"
+    ]
+  }
+}
